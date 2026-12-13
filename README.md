@@ -1,52 +1,99 @@
-# MatchLens 🏏 — Sports Match Summarizer 
+# 🏏 MatchLens – AI-Powered Sports Match Video Summarization
 
-Detects **sixes, fours, wickets, fifties and centuries** in a cricket clip by analysing
-the **commentary** *and* the **crowd's reaction**, then builds a timestamped match report.
+MatchLens is an AI-powered sports video analysis application designed to simplify the process of reviewing long sports matches. It analyzes uploaded match videos and generates meaningful summaries, helping users focus on important moments instead of watching the entire recording.
 
-## Quick start (Windows)
-Double-click **run_windows.bat**  — or run manually:
+## 🚀 Features
+
+- **Video Upload:** Upload sports match videos for analysis.
+- **AI-Powered Summarization:** Generate concise summaries of match videos.
+- **Cricket Highlights:** Identify important cricket moments, including sixes.
+- **Automated Analysis:** Reduce the time required to manually review match footage.
+- **Interactive Interface:** Simple and user-friendly interface built with Streamlit.
+
+## 🛠️ Technologies Used
+
+- **Python** – Core programming language.
+- **Streamlit** – Interactive web application.
+- **OpenCV** – Video processing and analysis.
+- **AI/ML Techniques** – Sports event analysis and summarization.
+
+## 📂 Project Structure
+
+```text
+MatchLens/
+│
+├── app.py
+├── matchlens_core.py
+├── requirements.txt
+├── requirements-whisper.txt
+├── README.md
+├── run_windows.bat
+└── MatchLens/
+```
+
+## ⚙️ Installation and Setup
+
+### 1. Clone the Repository
 
 ```bash
-py -m venv venv
+git clone https://github.com/ananyacs22/MatchLens.git
+```
+
+### 2. Navigate to the Project Folder
+
+```bash
+cd MatchLens
+```
+
+### 3. Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+### 4. Activate the Virtual Environment
+
+**Windows:**
+
+```bash
 venv\Scripts\activate
-py -m pip install -r requirements.txt
-py -m pip install -r requirements-whisper.txt   # recommended
-py -m streamlit run app.py
 ```
-First Whisper run downloads a ~150 MB model once (needs internet). Google engine also needs internet.
 
-## Why sixes were being missed in the old version (all fixed)
-| Cause | Fix |
-|---|---|
-| A "guard" list blocked real sixes: *"gone for six"*, *"gone a long way"* | Guards removed; replaced with precise context rules |
-| Google returns digits ("6 runs") but the regex only knew the word "six" | Digit/word normalisation (6, 4, 50, 100, sixer, sixes) |
-| Few phrases | 40+ rules: maximum, into the stands, over the ropes, out of the ground, clears the boundary... |
-| 20-second chunks, one event per chunk | Sentence-level parsing, many events per chunk, precise timestamps |
-| Speech-only: one misheard word = missed six | **Crowd-roar detector** + fusion; unmatched roars flagged as "Big Moment" |
-| Google STT struggles with crowd noise | Whisper (offline) + speech-enhancing audio filter + cricket vocabulary prompt |
-| Scoreboard talk caused false hits | "India 186 for 4", "need six runs", "four wickets", "not out", "wicketkeeper"... ignored |
+### 5. Install Dependencies
 
-## New features
-- Confidence score per moment; ✓ "crowd confirmed" badge when commentary and roar agree
-- Loudness timeline with event markers
-- **Moment player**: jump straight to any detected moment in the video
-- Live sidebar filters (confidence, crowd sensitivity) — no re-analysis needed
-- Downloads: text report + CSV
-- "Test the detector" box: paste commentary lines and see detection instantly (no video needed)
-
-## Tips for best results
-1. Use clips with live commentary audio (not music-only highlight reels).
-2. Pick **Whisper** in the sidebar; try `small.en` for more accuracy.
-3. If something is missed, lower *Minimum confidence* or *Crowd sensitivity*.
-
-## Run the tests
 ```bash
-py tests/test_core.py
+pip install -r requirements.txt
 ```
 
-## Honest limitations
-Audio-only analysis. It does not look at video frames, read the scoreboard, or track the ball,
-so it cannot *verify* an event visually. Quiet commentary, music overlays, or non-English
-commentary reduce accuracy. Crowd-only moments are unverified hints. No tool reaches 100% accuracy;
-the confidence score and review list exist so you can judge each moment yourself.
-Future work: CNN/LSTM frame analysis, scoreboard OCR, neural summarisation.
+For additional Whisper dependencies, if required:
+
+```bash
+pip install -r requirements-whisper.txt
+```
+
+### 6. Run the Application
+
+```bash
+streamlit run app.py
+```
+
+Open the local URL displayed in the terminal to access MatchLens.
+
+## 🎯 Objective
+
+The main objective of MatchLens is to make sports video analysis faster and easier by using AI-based techniques to identify important match events and generate concise summaries.
+
+## 🔮 Future Enhancements
+
+- Support for more sports.
+- Improved event detection accuracy.
+- More detailed match statistics.
+- Enhanced highlight generation.
+- Better automated video summarization.
+
+## 👩‍💻 Project
+
+**MatchLens – AI-Powered Sports Match Video Summarization**
+
+Developed as an academic project.
+
